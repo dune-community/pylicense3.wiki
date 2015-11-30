@@ -47,3 +47,6 @@ do
 done
 ```
 * filter the branch
+```
+git filter-branch --prune-empty --tree-filter /tmp/falbr_01_tmp/cleanup.sh master
+```
