@@ -25,10 +25,10 @@ git log --format='' --name-only --follow -- FILENAME | sort | uniq
 
 ## such that only the history of some files/folders remains
 
-* find out all filenames of the files which are currently residing in `dune/stuff/common` and store them in a file (we have to add cmake and tests here):
+* find out all filenames of the files which are currently residing in `PATH/` and store them in a file:
 ```
 > filenames
-for ii in $(find dune/stuff/common/ -type f); do git log --format='' --name-only --follow -- $ii | sort | uniq >> filenames; done
+for ii in $(find PATH/ -type f); do git log --format='' --name-only --follow -- $ii | sort | uniq >> filenames; done
 ```
 * sort those:
 ```
@@ -38,6 +38,9 @@ cat filenames | sort | uniq > filenames
 ```
 git filter-branch --prune-empty --tree-filter 'for ii in $(find .); do [[ "X${ii:2}" != "X" && ${ii:2} != *".git"* && ${ii:2} != *".mailmap"* && ! -d $ii && ! $(grep -x ${ii:2} FILENAMES) ]] && rm -f $ii || echo -n; done' BRANCH
 ```
+* remaining issues when applied to dune-stuff:
+  * the old `dune` link also has to be removed
+  * an empty initial commit remains
 
 ## to apply clang-format on each commit
 
