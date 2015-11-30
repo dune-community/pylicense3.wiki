@@ -38,3 +38,11 @@ cat filenames | sort | uniq > filenames
 ```
 git filter-branch --prune-empty --tree-filter 'for ii in $(find .); do [[ "X${ii:2}" != "X" && ${ii:2} != *".git"* && ${ii:2} != *".mailmap"* && ! -d $ii && ! $(grep -x ${ii:2} FILENAMES) ]] && rm -f $ii || echo -n; done' BRANCH
 ```
+
+## to apply clang-format on each commit
+
+* store the desired clang-format specifications outside of repo (i.e., one level higher)
+* filter the branch and apply clang-format twice (does not seem to be a projection)
+```
+git filter-branch --prune-empty --tree-filter 'for ii in $(find . -name \*.hh -o -name \*.cc); do cp /tmp/falbr_01_tmp/clang-format .clang-format; clang-format -i -style=file ${ii:2}; clang-format -i -style=file ${ii:2}; rm -f .clang-format; done; echo -n' BRANCH
+```
