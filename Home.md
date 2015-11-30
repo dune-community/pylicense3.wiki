@@ -8,6 +8,10 @@ but that does not follow renames and old authors get lost. The following should 
 ```
 git log --follow --pretty=format:"%aN" FILENAME | sort | uniq
 ```
+The following will also print out the year:
+```
+git log --follow --pretty=format:"%aN %ad" --date=format:%Y FILENAME | sort | uniq
+```
 
 # find all previous locations of a file
 
