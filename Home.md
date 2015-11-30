@@ -34,19 +34,7 @@ for ii in $(find dune/stuff/common/ -type f); do git log --format='' --name-only
 ```
 cat filenames | sort | uniq > filenames
 ```
-* create a script which removes everything except those files (and any `.git*` and `.mailmap*`):
+* filter the branch and remove everything except those files (and any `.git*` and `.mailmap*`):
 ```
-#!/bin/bash
-
-for ii in $(find .)
-do
-    if [[ "X${ii:2}" != "X" && ${ii:2} != *".git"* && ${ii:2} != *".mailmap"* && ! -d $ii ]]
-    then
-        grep ${ii:2} ../filenames &> /dev/null || rm -f ${ii:2}
-    fi
-done
-```
-* filter the branch
-```
-git filter-branch --prune-empty --tree-filter /tmp/falbr_01_tmp/cleanup.sh master
+git filter-branch -f --prune-empty --tree-filter 'for ii in $(find .); do [[ "X${ii:2}" != "X" && ${ii:2} != *".git"* && ${ii:2} != *".mailmap"* && ! -d $ii && ! $(grep -x ${ii:2} FILENAMES) ]] && rm -f $ii || echo -n; done' BRANCH
 ```
