@@ -21,6 +21,18 @@ git log --follow --pretty=format:"%aN %ad" --date=format:%Y FILENAME | sort | un
 git log --format='' --name-only --follow -- FILENAME | sort | uniq
 ```
 
+## find all files which are currently not modified
+
+* store all modified files
+```
+git ls-files -m | sort > modified-files
+```
+* check each file in the tree if it is modifie
+```
+for ii in $(git ls-tree -r --name-only HEAD | sort); do grep -x $ii modified-files &> /dev/null || echo $ii; done
+rm modified-files
+```
+
 # rewriting a git repo
 
 ## such that only the history of some files/folders remains
