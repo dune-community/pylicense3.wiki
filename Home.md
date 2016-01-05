@@ -59,5 +59,5 @@ git filter-branch --prune-empty --tree-filter 'for ii in $(find .); do [[ "X${ii
 * store the desired clang-format specifications outside of repo (i.e., one level higher)
 * filter the branch and apply clang-format twice (does not seem to be a projection)
 ```
-git filter-branch --prune-empty --tree-filter 'for ii in $(find . -name \*.hh -o -name \*.cc); do cp ../.clang-format .; clang-format -i -style=file ${ii:2}; clang-format -i -style=file ${ii:2}; rm -f .clang-format; done; echo -n' BRANCH
+git filter-branch -f --prune-empty --tree-filter 'for ii in $(find . -name \*.hh -o -name \*.cc -o -name \*.cxx -o -name \*.hxx -o -name \*.h.cmake); do cp CLANG_FORMAT_FILE .; clang-format -i -style=file ${ii:2}; clang-format -i -style=file ${ii:2}; git checkout -- .clang-format &> /dev/null; done; echo -n' BRANCH
 ```
