@@ -50,9 +50,6 @@ cat filenames | sort | uniq > filenames
 ```
 git filter-branch --prune-empty --tree-filter 'for ii in $(find .); do [[ "X${ii:2}" != "X" && ${ii:2} != *".git"* && ${ii:2} != *".mailmap"* && ! -d $ii && ! $(grep -x ${ii:2} FILENAMES) ]] && rm -f $ii || echo -n; done' BRANCH
 ```
-* remaining issues when applied to dune-stuff:
-  * the old `dune` link also has to be removed
-  * an empty initial commit remains
 
 ## to apply clang-format on each commit
 
