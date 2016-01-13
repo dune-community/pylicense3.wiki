@@ -39,12 +39,12 @@ rm modified-files
 
 * find out all filenames of the files which are currently residing in `PATH/` and store them in a file:
 ```
-> filenames
-for ii in $(find PATH/ -type f); do git log --format='' --name-only --follow -- $ii | sort | uniq >> filenames; done
+> FILENAMES
+for ii in $(find DIR/ -type f); do git log --format='' --name-only --follow -- $ii | sort | uniq >> FILENAMES; done
 ```
 * sort those:
 ```
-cat filenames | sort | uniq > filenames
+cat FILENAMES | sort | uniq > FILENAMES
 ```
 * filter the branch and remove everything except those files (and any `.git*` and `.mailmap*`):
 ```
